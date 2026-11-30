@@ -1,0 +1,141 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html, body {
+  background-color: #0A0A0A;
+  color: #F0F0F0;
+  font-family: 'Inter', 'Noto Sans SC', sans-serif;
+  overflow-x: hidden;
+}
+
+/* 防止实验页面滚动 */
+body.no-scroll {
+  overflow: hidden;
+  position: fixed;
+  width: 100%;
+  height: 100%;
+}
+
+/* 颜色按钮样式 */
+.color-button {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  border: none;
+  cursor: pointer;
+  transition: transform 80ms ease;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  position: relative;
+}
+
+.color-button::before {
+  content: '';
+  position: absolute;
+  top: -12px;
+  left: -12px;
+  right: -12px;
+  bottom: -12px;
+  border-radius: 50%;
+}
+
+.color-button:active {
+  transform: scale(0.9);
+}
+
+/* 数字滚动动画 */
+@keyframes countUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.count-up {
+  animation: countUp 1200ms ease-out forwards;
+}
+
+/* 条形图生长动画 */
+@keyframes barGrow {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+.bar-grow {
+  animation: barGrow 800ms ease-out forwards;
+  transform-origin: left;
+}
+
+/* 散点出现动画 */
+@keyframes dotAppear {
+  from {
+    transform: scale(0);
+    opacity: 0;
+  }
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+.dot-appear {
+  animation: dotAppear 200ms ease-out forwards;
+}
+
+/* 页面切换动画 */
+.page-fade {
+  animation: fadeIn 400ms ease;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* 计时器条动画 */
+@keyframes timerShrink {
+  0% {
+    transform: scaleX(1);
+    background: #F0F0F0;
+  }
+  70% {
+    background: #F0F0F0;
+  }
+  100% {
+    transform: scaleX(0);
+    background: #E74C3C;
+  }
+}
+
+.timer-bar {
+  transform-origin: left;
+  animation: timerShrink 1500ms linear forwards;
+}
+
+/* 响应式颜色按钮 */
+@media (max-width: 380px) {
+  .color-buttons-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+  }
+}
